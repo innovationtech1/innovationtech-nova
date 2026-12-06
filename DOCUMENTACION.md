@@ -273,3 +273,4 @@ Se guardan en `.env.local` (en tu computadora) y en **Netlify → Site configura
 - **2026-11-05:** Fase 4, parte 1: panel `/admin` con login, fichas y "Probar NOVA".
 - **2026-11-05:** Fase 3 terminada: 27 fichas en Firestore con huellas de `gemini-embedding-2` (768 números) y búsqueda "Plan B" en `lib/buscar.js`. Script `npm run cargar-fichas`. Portafolio con 3 trabajos reales.
 - **2026-11-04:** Fase 2 probada con la IA real. Datos de contacto reales en `datos/sitio.js`. Si un modelo de Gemini no empieza a responder en 15 segundos, NOVA prueba el siguiente modelo gratuito. Si ninguno responde, muestra el mensaje de contacto (el cliente nunca se queda esperando sin respuesta).
+- **2026-12-05:** NOVA da la fecha y la hora exactas cuando se lo preguntan (`lib/hora.js`): el chat envía la zona horaria del aparato del visitante y el servidor pone la hora real en las instrucciones; sin zona, usa la de San Antonio.

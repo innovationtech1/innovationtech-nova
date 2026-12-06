@@ -53,7 +53,8 @@ export default function ChatNova() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         // El saludo inicial no se envía: no es parte de la conversación real
-        body: JSON.stringify({ mensajes: historial.slice(1) }),
+        // La zona horaria del aparato sirve para que NOVA dé la hora local del visitante
+        body: JSON.stringify({ mensajes: historial.slice(1), zona: Intl.DateTimeFormat().resolvedOptions().timeZone }),
       });
 
       // Un fallo interno del servidor (500, 502…) no trae un mensaje de NOVA: se avisa con el contacto

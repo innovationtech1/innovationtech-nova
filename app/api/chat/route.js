@@ -1,11 +1,12 @@
 import { responder, iaDisponible } from "@/lib/ia";
 import { instruccionesNova } from "@/lib/instrucciones";
+import { fechaYHora } from "@/lib/hora";
 import { buscarInformacion } from "@/lib/buscar";
 import { revisarLimite, LIMITES } from "@/lib/limites";
 import { negocio } from "@/datos/sitio";
 
 // Ruta del servidor del chat de NOVA: POST /api/chat
-// Recibe: { mensajes: [{ rol: "usuario" | "nova", texto }] }
+// Recibe: { mensajes: [{ rol: "usuario" | "nova", texto }], zona?: "America/Chicago" }
 // Devuelve: la respuesta de NOVA como texto que llega poco a poco.
 
 const contacto = `escríbenos a ${negocio.correo} o llámanos al ${negocio.telefono}`;
@@ -93,7 +94,7 @@ export async function POST(request) {
     console.log(`[NOVA] Información de ${fuente}:`, fichasUsadas.map((f) => `${f.id} (${f.puntaje})`).join(", "));
   }
 
-  const instrucciones = instruccionesNova(informacion);
+  const instrucciones = instruccionesNova(informacion, fechaYHora(cuerpo.zona));
   const generador = responder({ instrucciones, historial });
   const codificador = new TextEncoder();
 
