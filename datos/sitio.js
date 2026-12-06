@@ -225,7 +225,7 @@ export const preguntasFrecuentes = [
 // Solo lo que ya existe o ya está decidido. Los planes de pago están en preparación.
 export const studio = {
   nombre: "InnovationTECH Studio",
-  enlace: "https://innovationtech-studio.netlify.app/",
+  enlace: "https://studio.innovationtechone.com/",
   queEs:
     "App web de InnovationTECH para crear el contenido de marketing de un negocio con inteligencia artificial: textos para redes sociales, imágenes, reels y videos con música, todo desde el celular o la computadora. No hace falta saber diseño ni edición.",
   paraQuien:
@@ -352,7 +352,7 @@ export const portafolio = [
     descripcion:
       "Aplicación web propia que crea textos, imágenes y videos de marketing con inteligencia artificial: publicaciones, calendario de contenido de 30 días y guiones para reels. Funciona desde el celular y se instala como app.",
     imagen: "/portafolio/innovationtech-studio.jpg",
-    enlace: "https://innovationtech-studio.netlify.app/",
+    enlace: "https://studio.innovationtechone.com/",
   },
   {
     id: "tortas-tortuga",
