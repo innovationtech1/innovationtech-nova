@@ -278,3 +278,4 @@ Se guardan en `.env.local` (en tu computadora) y en **Netlify → Site configura
 - **2026-12-06:** se actualizó en `datos/sitio.js` la información de Studio (herramientas nuevas, prueba gratis, Paquete Video). Para que NOVA la use hay que volver a cargar las fichas.
 - **2026-12-06:** botón «Actualizar fichas» en el panel: hace lo mismo que `npm run cargar-fichas` desde el navegador, por partes cortas (`/api/admin/fichas/actualizar`).
 - **2026-12-07:** NOVA ajusta el tono a la persona, no se repite y dice qué entendió cuando el mensaje es confuso (`lib/instrucciones.js`).
+- **2026-12-07:** el sitio ya muestra el logotipo de InnovationTECH como ícono de la pestaña (favicon): `app/favicon.ico`, `app/icon.png` y `app/apple-icon.png` (para el iPhone). Son los mismos archivos del logo que usa Studio.
