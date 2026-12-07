@@ -182,6 +182,7 @@ function Fichas({ pedir }) {
   const [categoria, setCategoria] = useState("");
   const [editando, setEditando] = useState(null); // null | { id?, ...campos }
   const [ocupado, setOcupado] = useState(false);
+  const [actualizando, setActualizando] = useState(false);
 
   const avisar = (tipo, texto) => setAviso({ tipo, texto });
 
@@ -234,6 +235,38 @@ function Fichas({ pedir }) {
       if (err.message !== "SIN_SESION") avisar("error", err.message);
     } finally {
       setOcupado(false);
+    }
+  }
+
+  // Trae la información más reciente del sitio (datos/sitio.js). Va por partes: cada llamada
+  // dura unos segundos y dice por dónde seguir, para no pasar el tiempo límite del servidor.
+  async function actualizarDelSitio() {
+    if (!window.confirm("¿Actualizar las fichas con la información más reciente del sitio?\n\nLas fichas que creaste o editaste aquí no se tocan.")) return;
+    setOcupado(true);
+    setActualizando(true);
+    const suma = { nuevas: 0, cambiadas: 0, borradas: 0, respetadas: 0 };
+    try {
+      let desde = 0;
+      for (let vuelta = 0; desde !== null && vuelta < 200; vuelta++) {
+        avisar("ok", desde ? `Actualizando fichas… (va en la ${desde})` : "Actualizando fichas…");
+        const r = await pedir("/api/admin/fichas/actualizar", { method: "POST", cuerpo: { desde } });
+        for (const k of Object.keys(suma)) suma[k] += r[k] || 0;
+        desde = r.siguiente ?? null;
+      }
+      await cargar();
+      const hechas = suma.nuevas + suma.cambiadas + suma.borradas;
+      avisar(
+        "ok",
+        hechas
+          ? `Fichas actualizadas ✓ ${suma.nuevas} nuevas, ${suma.cambiadas} cambiadas y ${suma.borradas} borradas. NOVA ya usa esta información.`
+          : "Todo estaba al día ✓ No había nada que cambiar."
+      );
+    } catch (err) {
+      if (err.message !== "SIN_SESION") avisar("error", err.message);
+      cargar();
+    } finally {
+      setOcupado(false);
+      setActualizando(false);
     }
   }
 
@@ -357,6 +390,9 @@ function Fichas({ pedir }) {
         </select>
         <button className="boton boton-primario" onClick={() => { setEditando({ ...FICHA_NUEVA }); avisar("", ""); }}>
           + Nueva ficha
+        </button>
+        <button className="boton boton-secundario" disabled={ocupado} onClick={actualizarDelSitio} title="Trae la información más reciente del sitio">
+          {actualizando ? "Actualizando…" : "Actualizar fichas"}
         </button>
       </div>
 
