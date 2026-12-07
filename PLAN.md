@@ -15,6 +15,7 @@
 > - Studio (8 nov 2026): límites por **mes** (no por día), fichas nuevas «Paquetes extra de Studio» (Creativo $5, Voz $9) y «Formas de pago de Studio» (tarjeta, o a mano por efectivo, Zelle o Cash App); la ficha de pagos de la agencia aclara que no es de la app. Ahora son 42 fichas: correr `npm run cargar-fichas`.
 > - Hora exacta (5 dic 2026): NOVA contesta «¿qué hora es?» y «¿qué día es?» con la fecha y hora reales (`lib/hora.js`), en la hora del visitante o, si no se conoce, en la de San Antonio. Sin costo. Pruebas: `npm test`.
 > - Dominio propio (6 dic 2026): el sitio usa `innovationtechone.com` y Studio `studio.innovationtechone.com` (dominio del dueño en Whois.com; en Netlify el dominio propio es gratis). Los enlaces a Studio en `datos/sitio.js` ya usan la dirección nueva. Para que NOVA la diga en el chat: `npm run cargar-fichas`.
+> - Información de Studio al día (6 dic 2026): `datos/sitio.js` describe lo que Studio hace hoy (NOVA con voz y «En vivo», creador guiado, editor con línea de tiempo, Director con IA, Editar con IA, tomas con IA, Paquete Video, prueba gratis de 30 días). Falta `npm run cargar-fichas` para que NOVA lo use en el chat. Sin decidir: si NOVA ya dice que Studio se puede contratar.
 > - Después: Fase 4, parte 2 ("Configuración de NOVA": elegir Gemini o Claude, opcional y de pago).
 > Fecha: 4 de noviembre de 2026
 > Documentación técnica de la app: ver `DOCUMENTACION.md`.

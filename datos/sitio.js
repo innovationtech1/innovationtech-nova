@@ -221,7 +221,7 @@ export const preguntasFrecuentes = [
   },
 ];
 
-// InnovationTECH Studio: la app propia de la agencia (documentación para NOVA, 7 nov 2026).
+// InnovationTECH Studio: la app propia de la agencia (documentación para NOVA, actualizada el 6 dic 2026).
 // Solo lo que ya existe o ya está decidido. Los planes de pago están en preparación.
 export const studio = {
   nombre: "InnovationTECH Studio",
@@ -234,13 +234,19 @@ export const studio = {
     "Se abre desde el navegador y se puede instalar en el celular como una app (Android: Instalar app; iPhone: Compartir → Agregar a pantalla de inicio). Funciona en español y en inglés. En «Mi marca» se guardan el nombre, el giro, el público, el tono y los colores del negocio, y Studio los usa en todo lo que crea.",
   herramientas: [
     "Textos: publicaciones, anuncios, descripciones y guiones para Instagram, Facebook y TikTok",
-    "Asistente de marketing en forma de chat, al que se le pueden pedir cambios («más corto», «más formal», «dame 3 variantes») y hablar con el micrófono",
-    "Imágenes creadas con IA, editor de imágenes y quitar fondo",
+    "NOVA, la asistente dentro de Studio: un chat al que se le pueden pedir cambios («más corto», «más formal», «dame 3 variantes»), hablarle con el micrófono y adjuntarle fotos; también responde dudas de cómo usar la app",
+    "NOVA con voz propia: puede leer sus respuestas en voz alta y, con «En vivo», saludar y hablar sola de vez en cuando en la pantalla de inicio del Asistente",
+    "Imágenes creadas con IA, editor de imágenes, quitar fondo y cámara para tomar fotos dentro de la app",
+    "«Editar con IA»: se le dice con palabras qué borrar, cambiar o extender en una foto, o que mejore su calidad",
     "Plantillas, carrusel para Instagram y la misma imagen en todos los tamaños de redes sociales",
     "Calendario de contenido de 30 días",
-    "Creador de reels con tus fotos, voz en off con IA y subtítulos automáticos",
-    "Editor de video con música, textos, stickers y efectos de sonido",
-    "Galería con todo lo creado",
+    "Creador guiado de video: subes tus fotos, NOVA las mira, escribe el guion y la voz en off, y entrega un borrador para ajustar",
+    "Editor de video con línea de tiempo: ordenar, recortar y dividir clips, música, transiciones, efectos de sonido, subtítulos al ritmo de la voz y fotos al ritmo de la música",
+    "«Director con IA»: crear o corregir textos, imágenes y videos con órdenes escritas o habladas",
+    "Tomas animadas con IA: una foto se convierte en un clip con movimiento real",
+    "Plantillas de video por tipo de negocio",
+    "Galería con todo lo creado, para compartirlo en redes sociales o guardarlo en Google Drive",
+    "Chat «Sugerencias y ayuda» para pedir apoyo o proponer mejoras",
   ],
   musica:
     "Música gratis y libre de derechos para videos y reels: la app compone canciones nuevas con grabaciones reales de instrumentos (piano, guitarras, bajo, violines, trompetas, acordeón, batería y percusión latina) en más de 20 estilos, entre ellos Comercial, Elegante, Cumbia, Norteño, Épico y Corporativo; se ajusta sola a la duración del video y cada versión es distinta. También tiene una biblioteca de 24 canciones completas de dominio público (FreePD) y 17 efectos de sonido (whoosh, impacto, ding, caja registradora, entre otros). Todo se puede usar en anuncios, Instagram, TikTok, Facebook y YouTube sin pagar ni dar crédito.",
@@ -264,14 +270,15 @@ export const studio = {
       precio: "$39 al mes",
       incluye: [
         "Todo lo del plan Básico",
-        "Creador de reels y editor de video",
+        "Creador guiado de video, reels y editor de video",
+        "20 tomas animadas con IA al mes",
         "Voz en off con IA y subtítulos automáticos",
         "Hasta 3 personas del mismo negocio",
         "Cada mes: 3,000 mensajes y textos, 1,000 imágenes, 250 voces y 250 subtítulos (se reinicia el día 1)",
       ],
     },
     detalles: [
-      "Al registrarse se puede usar el plan Pro durante 10 minutos para conocer la app; después hay que contratar un plan para seguir.",
+      "Al registrarse hay una prueba gratis para conocer la app con las herramientas del plan Pro (hoy dura 30 días y tiene cantidades limitadas); después hay que contratar un plan para seguir.",
       "Lo incluido en cada plan se cuenta por mes y se reinicia el día 1 de cada mes. Si se acaba antes, se puede comprar un paquete extra.",
       "Si se cancela o el pago no pasa, la cuenta queda en pausa de inmediato; no se borra nada (marca, galería y contenido) y se reactiva al pagar.",
       "Quien conecte su propia cuenta de IA (Cloudflare) puede usar Studio sin los límites del mes, pero igual necesita un plan.",
@@ -283,6 +290,7 @@ export const studio = {
     lista: [
       "Paquete Creativo: +500 mensajes y textos y +150 imágenes por $5 (planes Básico y Pro)",
       "Paquete Voz: +100 voces y +100 subtítulos por $9 (solo plan Pro)",
+      "Paquete Video: +20 tomas animadas con IA por $15",
     ],
     detalles: [
       "Se pagan una sola vez, no son una suscripción.",
@@ -317,7 +325,7 @@ export const studio = {
     },
     {
       p: "¿Puedo hacer videos con inteligencia artificial en Studio?",
-      r: "Studio incluye reels con tus fotos, voz en off y subtítulos en el plan Pro. Además existe la opción de video generado por IA con Replicate, que es de pago aparte y requiere conectar tu propia cuenta de Replicate.",
+      r: "Sí. El plan Pro incluye el creador guiado de video, reels con tus fotos, voz en off, subtítulos y 20 tomas animadas con IA al mes (una foto se convierte en un clip con movimiento). Si necesitas más, el Paquete Video suma 20 tomas por $15. No hace falta conectar ninguna cuenta aparte.",
     },
     {
       p: "¿Cuándo puedo contratar Studio?",
@@ -325,7 +333,7 @@ export const studio = {
     },
     {
       p: "¿Qué pasa si se me acaba lo incluido en mi plan de Studio antes de fin de mes?",
-      r: "Puedes comprar un paquete extra desde Mi cuenta → Paquetes extra: el Creativo (+500 textos y +150 imágenes por $5) o, en el plan Pro, el de Voz (+100 voces y +100 subtítulos por $9). Lo que sobre no vence. Si prefieres, espera al día 1, cuando se reinicia lo incluido en tu plan.",
+      r: "Puedes comprar un paquete extra desde Mi cuenta → Paquetes extra: el Creativo (+500 textos y +150 imágenes por $5) el de Voz en el plan Pro (+100 voces y +100 subtítulos por $9) o el de Video (+20 tomas animadas con IA por $15). Lo que sobre no vence. Si prefieres, espera al día 1, cuando se reinicia lo incluido en tu plan.",
     },
   ],
 };
