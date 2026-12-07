@@ -17,6 +17,7 @@
 > - Dominio propio (6 dic 2026): el sitio usa `innovationtechone.com` y Studio `studio.innovationtechone.com` (dominio del dueño en Whois.com; en Netlify el dominio propio es gratis). Los enlaces a Studio en `datos/sitio.js` ya usan la dirección nueva. Para que NOVA la diga en el chat: `npm run cargar-fichas`.
 > - Información de Studio al día (6 dic 2026): `datos/sitio.js` describe lo que Studio hace hoy (NOVA con voz y «En vivo», creador guiado, editor con línea de tiempo, Director con IA, Editar con IA, tomas con IA, Paquete Video, prueba gratis de 30 días). Falta `npm run cargar-fichas` para que NOVA lo use en el chat. Sin decidir: si NOVA ya dice que Studio se puede contratar.
 > - Botón «Actualizar fichas» (6 dic 2026): en el panel (`/admin`, pestaña Fichas) trae a Firestore lo que dice `datos/sitio.js`, sin usar la computadora. No toca las fichas editadas en el panel y las que no cambiaron no gastan cuota de Gemini (`lib/actualizarFichas.js`). Sin costo.
+> - Trato prudente (7 dic 2026): tres reglas nuevas en `lib/instrucciones.js`: tono según la persona, no repetirse y decir qué entendió cuando el mensaje es confuso. Sin costo.
 > - Después: Fase 4, parte 2 ("Configuración de NOVA": elegir Gemini o Claude, opcional y de pago).
 > Fecha: 4 de noviembre de 2026
 > Documentación técnica de la app: ver `DOCUMENTACION.md`.
