@@ -12,9 +12,12 @@ const fuenteTitulos = Space_Grotesk({
 });
 
 export const metadata = {
+  metadataBase: new URL("https://innovationtechone.com"),
   title: "InnovationTECH | Agencia de servicios digitales en San Antonio, TX",
   description:
     "Marketing digital, creación de contenido, edición de video, logos e identidad de marca y desarrollo web en San Antonio, TX.",
+  // Le dice a Google que la página existe en español (/) y en inglés (/en)
+  alternates: { canonical: "/", languages: { es: "/", en: "/en" } },
 };
 
 export const viewport = {

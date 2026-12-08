@@ -18,6 +18,7 @@
 > - Información de Studio al día (6 dic 2026): `datos/sitio.js` describe lo que Studio hace hoy (NOVA con voz y «En vivo», creador guiado, editor con línea de tiempo, Director con IA, Editar con IA, tomas con IA, Paquete Video, prueba gratis de 30 días). Falta `npm run cargar-fichas` para que NOVA lo use en el chat. Sin decidir: si NOVA ya dice que Studio se puede contratar.
 > - Botón «Actualizar fichas» (6 dic 2026): en el panel (`/admin`, pestaña Fichas) trae a Firestore lo que dice `datos/sitio.js`, sin usar la computadora. No toca las fichas editadas en el panel y las que no cambiaron no gastan cuota de Gemini (`lib/actualizarFichas.js`). Sin costo.
 > - Trato prudente (7 dic 2026): tres reglas nuevas en `lib/instrucciones.js`: tono según la persona, no repetirse y decir qué entendió cuando el mensaje es confuso. Sin costo.
+> - Página en inglés (7 dic 2026): botón **EN / ES** arriba, junto al menú. La versión en inglés vive en `innovationtechone.com/en`, se recuerda la elección en el aparato y el chat de NOVA saluda en inglés. Traducciones escritas a mano en `datos/idiomas.js` (sin servicios de traducción). Sin costo. Si cambia un texto en `datos/sitio.js`, hay que cambiar su versión en inglés.
 > - Después: Fase 4, parte 2 ("Configuración de NOVA": elegir Gemini o Claude, opcional y de pago).
 > Fecha: 4 de noviembre de 2026
 > Documentación técnica de la app: ver `DOCUMENTACION.md`.

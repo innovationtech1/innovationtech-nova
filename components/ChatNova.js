@@ -3,23 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import estilos from "./ChatNova.module.css";
 import { negocio } from "@/datos/sitio";
-
-const SALUDO = {
-  rol: "nova",
-  texto: "¡Hola! Soy NOVA, la asistente virtual de InnovationTECH. ¿En qué te puedo ayudar hoy?",
-};
-
-const SUGERENCIAS = [
-  "¿Qué servicios ofrecen?",
-  "¿Qué incluye el plan Profesional?",
-  "¿Hacen logos?",
-];
+import { textos } from "@/datos/idiomas";
 
 const LARGO_MAXIMO = 800;
 
-export default function ChatNova() {
+export default function ChatNova({ idioma = "es" }) {
+  const t = textos[idioma].chat;
   const [abierto, setAbierto] = useState(false);
-  const [mensajes, setMensajes] = useState([SALUDO]);
+  // El saludo va en el idioma de la página; después NOVA contesta en el idioma en que le escriban
+  const [mensajes, setMensajes] = useState([{ rol: "nova", texto: t.saludo }]);
   const [texto, setTexto] = useState("");
   const [esperando, setEsperando] = useState(false);
   const finRef = useRef(null);
@@ -83,8 +75,8 @@ export default function ChatNova() {
         {
           rol: "nova",
           texto: sinInternet
-            ? "No pude conectarme. Revisa tu internet e intenta de nuevo."
-            : `Tuve un problema para responder. Intenta de nuevo en un momento o escríbenos a ${negocio.correo} o llámanos al ${negocio.telefono}.`,
+            ? t.sinInternet
+            : t.fallo(negocio.correo, negocio.telefono),
         },
       ]);
     } finally {
@@ -121,13 +113,13 @@ export default function ChatNova() {
             <div className={estilos.avatar} aria-hidden="true">N</div>
             <div className={estilos.identidad}>
               <h2 id="titulo-nova">NOVA</h2>
-              <p>Asistente virtual · InnovationTECH</p>
+              <p>{t.rol}</p>
             </div>
             <button
               type="button"
               className={estilos.cerrar}
               onClick={() => setAbierto(false)}
-              aria-label="Cerrar chat"
+              aria-label={t.cerrar}
             >
               ✕
             </button>
@@ -140,7 +132,7 @@ export default function ChatNova() {
                 className={`${estilos.mensaje} ${m.rol === "usuario" ? estilos.usuario : estilos.nova}`}
               >
                 {m.texto || (
-                  <span className={estilos.escribiendo} aria-label="NOVA está escribiendo">
+                  <span className={estilos.escribiendo} aria-label={t.escribiendo}>
                     <span />
                     <span />
                     <span />
@@ -151,7 +143,7 @@ export default function ChatNova() {
 
             {soloSaludo && (
               <div className={estilos.sugerencias}>
-                {SUGERENCIAS.map((s) => (
+                {t.sugerencias.map((s) => (
                   <button key={s} type="button" onClick={() => enviar(s)}>
                     {s}
                   </button>
@@ -167,16 +159,16 @@ export default function ChatNova() {
               value={texto}
               onChange={(e) => setTexto(e.target.value)}
               onKeyDown={alTeclear}
-              placeholder="Escribe tu pregunta…"
+              placeholder={t.caja}
               rows={1}
               maxLength={LARGO_MAXIMO}
-              aria-label="Escribe tu pregunta para NOVA"
+              aria-label={t.cajaAria}
             />
             <button
               type="submit"
               className={estilos.enviar}
               disabled={esperando || !texto.trim()}
-              aria-label="Enviar"
+              aria-label={t.enviar}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M22 2 11 13" />
@@ -186,7 +178,7 @@ export default function ChatNova() {
           </form>
 
           <p className={estilos.aviso}>
-            NOVA es una asistente de IA y puede equivocarse. No compartas datos personales sensibles.
+            {t.aviso}
           </p>
         </section>
       )}
@@ -195,12 +187,12 @@ export default function ChatNova() {
         type="button"
         className={`${estilos.burbuja} ${abierto ? estilos.burbujaOculta : ""}`}
         onClick={() => setAbierto(true)}
-        aria-label="Abrir chat con NOVA"
+        aria-label={t.abrir}
       >
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" />
         </svg>
-        <span className={estilos.etiquetaBurbuja}>Pregúntale a NOVA</span>
+        <span className={estilos.etiquetaBurbuja}>{t.burbuja}</span>
       </button>
     </>
   );
