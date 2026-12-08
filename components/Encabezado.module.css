@@ -26,6 +26,30 @@
   color: var(--rojo);
 }
 
+/* ── Botón de idioma (EN / ES): siempre a la vista, junto al menú ── */
+.idioma {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 36px;
+  margin-left: auto;
+  padding: 0 10px;
+  border: 1px solid var(--azul-borde);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--texto);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.idioma:hover,
+.idioma:focus-visible {
+  border-color: var(--rojo);
+  color: var(--rojo);
+}
+
 /* ── Botón de hamburguesa (solo en celular) ── */
 .botonMenu {
   display: flex;
@@ -103,6 +127,16 @@
 @media (min-width: 820px) {
   .botonMenu {
     display: none;
+  }
+
+  /* En computadora: logo · menú · botón de idioma */
+  .idioma {
+    order: 3;
+    margin-left: 24px;
+  }
+
+  .menu {
+    margin-left: auto;
   }
 
   .menu {
